@@ -1,0 +1,42 @@
+spring:
+  # 로컬 실행 시 프로젝트 루트의 .env 파일(DB_USERNAME, DB_PASSWORD 등)을 선택적으로 불러옵니다.
+  config:
+    import: "optional:file:.env[.properties]"
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    # URL 예시: jdbc:postgresql://<host>:5432/<db_name>?sslmode=require
+    # 배포 시 환경변수 DB_URL / DB_USERNAME / DB_PASSWORD가 있으면 우선 적용됩니다.
+    url: "${DB_URL:jdbc:postgresql://localhost:5432/mksec}"
+    username: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:postgres}"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    # MariaDBDialect 대신 PostgreSQLDialect를 사용합니다.
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  # Koyeb 설정과 일치시킨 8000번
+  port: 8000
+  # Koyeb 환경에서는 false로 해야 합니다 (Koyeb이 HTTPS를 대신 처리함)
+  ssl:
+    enabled: false
+
+ftp:
+  # 1. FTP 서버 연결용 (http:// 없이 도메인만)
+  host: "${FILE_HOST:localhost}"
+  port: 21
+  username: "${FILE_USERNAME:anonymous}"
+  password: "${FILE_PASSWORD:}"
+  directory: "${FILE_DIRECTORY:/}"
+  # 2. 브라우저 이미지 표시용 (http 포함 전체 경로)
+  server: "${FILE_SERVER:http://localhost:8000}"
+
+# JWT
+jwt:
+  secret: FEST01SecretKeyForJWTTokenGenerationMustBeLongEnough
