@@ -21,9 +21,7 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
 server:
-  # Koyeb 설정과 일치시킨 8000번
-  port: 8000
-  # Koyeb 환경에서는 false로 해야 합니다 (Koyeb이 HTTPS를 대신 처리함)
+  port: "${PORT:8000}"
   ssl:
     enabled: false
 
