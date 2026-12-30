@@ -42,11 +42,17 @@ public class PostService {
     public PostCreateResponse create(PostCreateRequest req, String clientId, Long userId, String userName) {
         LocalDateTime now = LocalDateTime.now();
 
+        String safeUserName = (userName != null && !userName.isBlank()) ? userName : "익명";
+        Long safeUserId = userId != null ? userId : 0L;
+
         Map<String, Object> extra = req.getExtra();
         if (extra == null) {
             extra = new HashMap<>();
         }
-        extra.put("user", Map.of("_id", userId, "name", userName));
+        Map<String, Object> userMap = new HashMap<>();
+        userMap.put("_id", safeUserId);
+        userMap.put("name", safeUserName);
+        extra.put("user", userMap);
 
         Post post = Post.builder()
                 .type(req.getType() == null ? "post" : req.getType())
@@ -56,8 +62,8 @@ public class PostService {
                 .tag(req.getTag())
                 .productId(req.getProduct_id())
                 .views(0)
-                .userId(userId)
-                .userName(userName)
+                .userId(safeUserId)
+                .userName(safeUserName)
                 .clientId(clientId)
                 .createdAt(now)
                 .updatedAt(now)

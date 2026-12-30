@@ -1,12 +1,12 @@
 spring:
-  # 로컬 실행 시 프로젝트 루트의 .env 파일(DB_USERNAME, DB_PASSWORD 등)을 선택적으로 불러옵니다.
+  # 로컬 실행 시 프로젝트 루트의 .env 파일(DB_NAME, DB_USERNAME, DB_PASSWORD 등)을 선택적으로 불러옵니다.
   config:
     import: "optional:file:.env[.properties]"
   datasource:
     driver-class-name: org.postgresql.Driver
     # URL 예시: jdbc:postgresql://<host>:5432/<db_name>?sslmode=require
-    # 배포 시 환경변수 DB_URL / DB_USERNAME / DB_PASSWORD가 있으면 우선 적용됩니다.
-    url: "${DB_URL:jdbc:postgresql://localhost:5432/mksec}"
+    # 배포 시 환경변수 DB_URL이 있으면 우선 적용되고, 없으면 DB_HOST / DB_PORT / DB_NAME 조합을 사용합니다.
+    url: "${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:s4bbs}}"
     username: "${DB_USERNAME:postgres}"
     password: "${DB_PASSWORD:postgres}"
   jpa:

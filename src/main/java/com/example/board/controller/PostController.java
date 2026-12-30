@@ -93,6 +93,12 @@ public class PostController {
         if (user != null) {
             userName = user.getName();
         }
+        if ((userName == null || userName.isBlank()) && dto.getExtra() != null) {
+            Object name = dto.getExtra().get("name");
+            if (name instanceof String s && !s.isBlank()) {
+                userName = s.trim();
+            }
+        }
         return postService.create(dto, clientId, userId, userName);
     }
 

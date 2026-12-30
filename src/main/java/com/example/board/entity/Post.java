@@ -24,6 +24,8 @@ public class Post {
 
     private String type;        // default post
     private String title;
+
+    @Column(columnDefinition = "TEXT")
     private String content;
     private String image;
     private String tag;
